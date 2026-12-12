@@ -91,6 +91,21 @@ See `DELIVERY_COMPLETION_REPORT.md` for delivery pipeline completion details.
 
 See `demo.md` for step-by-step flows (multi-QA claim conflict, developer urgent change, design decision, coordination scan, Playwright run, defect lifecycle).
 
+## Open-source correctness audits
+
+The `audits/` tree holds agent-driven deep dives on upstream libraries: architecture notes, invariants, pytest or Go reproductions, confirmed bugs, and GitHub filing status (issues opened as @Souravrajvi0).
+
+| Target | Docs |
+|--------|------|
+| [antrea-io/antrea](https://github.com/antrea-io/antrea) | [`audits/antrea-io/`](audits/antrea-io/README.md) |
+| [sktime/sktime](https://github.com/sktime/sktime) | [`audits/sktime/`](audits/sktime/README.md) |
+| [sktime/skpro](https://github.com/sktime/skpro) | [`audits/skpro/`](audits/skpro/README.md) |
+| [pgmpy/pgmpy](https://github.com/pgmpy/pgmpy) | [`audits/pgmpy/`](audits/pgmpy/README.md) |
+
+**Cross-repo tracker:** [`audits/github-status-matrix.md`](audits/github-status-matrix.md) (summary table, fix PRs, dedup confidence) · [`audits/remaining-issues.md`](audits/remaining-issues.md)
+
+Run Python reproductions from each audit’s README (typically `pytest audits/<repo>/reproductions/` with the upstream package on `PYTHONPATH`). Antrea checks live under `audits/antrea-io/reproductions/` as standalone Go tests against a local Antrea checkout.
+
 ## License
 
 MIT (hackathon submission)
